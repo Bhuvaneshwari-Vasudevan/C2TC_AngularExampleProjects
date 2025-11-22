@@ -1,0 +1,219 @@
+:host, :root {
+  /* Color & layout tokens (renamed) */
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-muted: #6b7280;
+  --color-text: #0f1724;
+  --color-heading: #08263a;
+  --gradient-accent-start: #06b6d4;
+  --gradient-accent-end: #6366f1;
+  --border-color: #e6eef6;
+  --shadow-lg: 0 10px 30px rgba(15,23,42,0.06);
+  --radius-lg: 12px;
+}
+
+/* Page */
+:host {
+  display: block;
+  padding: 24px;
+  font-family: Inter, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+/* Heading */
+h1 {
+  margin: 0 0 18px 0;
+  font-size: 1.6rem;
+  color: var(--color-heading);
+  letter-spacing: 0.2px;
+}
+
+/* ----- Lists (new BEM-style names) ----- */
+/* Primary (new) class names */
+.employees__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px 0;
+  display: grid;
+  gap: 12px;
+}
+
+/* Keep legacy plain ul as alias so current HTML still receives styles */
+ul.employees__list, ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px 0;
+  display: grid;
+  gap: 12px;
+}
+
+/* Courses */
+.courses__list {
+  margin: 10px 0 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+/* Legacy alias for ol */
+ol.courses__list, ol {
+  margin: 10px 0 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+/* ----- Items ----- */
+/* Employee item */
+.employee__item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--border-color);
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+
+/* Legacy alias: plain ul li */
+ul.employees__list li, ul li, .employee__item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--border-color);
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+
+.employee__item:hover,
+ul.employees__list li:hover,
+ul li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(184, 255, 248, 0.862);
+}
+
+/* Ordered list items */
+.courses__item {
+  list-style: decimal;
+  margin: 0;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, var(--color-surface), #e98fbc);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(12,18,32,0.03);
+}
+
+/* Legacy aliases for ol items */
+ol.courses__list li, ol li, .courses__item {
+  list-style: decimal;
+  margin: 0;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, var(--color-surface), #8eb6ed);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(12,18,32,0.03);
+}
+
+/* ----- Badge / Avatar ----- */
+.employee__badge {
+  min-width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(6,182,212,0.12), rgba(99,102,241,0.06));
+  color: var(--gradient-accent-end);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+}
+
+/* Legacy alias for previous .employee-id */
+.employee-id, .employee__badge { /* keep both names working */
+  min-width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(6,182,212,0.12), rgba(99,102,241,0.06));
+  color: var(--gradient-accent-end);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+}
+
+/* ----- Info block ----- */
+.employee__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.employee__name {
+  font-weight: 700;
+  color: var(--color-heading);
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Legacy alias for employee-meta */
+.employee__meta, .employee-meta {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Small meta pill */
+.employee__meta-pill {
+  background: linear-gradient(90deg, rgba(99,102,241,0.07), rgba(6,182,212,0.04));
+  color: var(--gradient-accent-end);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: 1px solid rgba(99,102,241,0.06);
+}
+
+/* Legacy alias for .meta-pill */
+.meta-pill, .employee__meta-pill {
+  background: linear-gradient(90deg, rgba(99,102,241,0.07), rgba(6,182,212,0.04));
+  color: var(--gradient-accent-end);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: 1px solid rgba(99,102,241,0.06);
+}
+
+/* Utilities */
+.small-muted { color: var(--color-muted); font-size: 0.88rem; }
+.flex { display:flex; gap:12px; align-items:center; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  :host { padding: 16px; }
+  .employees__list { gap: 10px; }
+  .employee__item, ul.employees__list li, ul li { padding: 10px; border-radius: 10px; }
+  .employee__badge, .employee-id { min-width: 48px; height: 48px; border-radius: 10px; font-size: 0.9rem; }
+  .employee__name { font-size: 0.98rem; }
+  .courses__item, ol.courses__list li, ol li { font-size: 0.95rem; padding: 10px; }
+}

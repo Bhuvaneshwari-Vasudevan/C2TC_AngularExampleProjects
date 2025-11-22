@@ -1,0 +1,19 @@
+<!--Interpolation Binding-->
+<h1>Student name:{{studentname}}</h1>
+<h1>Batch name:{{batchname}}</h1>
+<h1>The Location of the Student:{{Location}}</h1>
+<h1>The Session is {{session}}</h1>
+
+<!--Property binding & Event Binding-->
+<p>
+  <input [value]="studentname" (input)="onUsernameInput($event)" placeholder="Enter your name"/>
+</p>
+
+<h2>The Length of the student name: {{studentname.length}}</h2>
+
+<!--Event Binding-->
+<button (click)="sayhello()">click me</button>
+
+<!--Two Way Binding-->
+<input type="text"[(ngModel)]="session" placeholder="Enter session"/>
+<p>You typed session:{{session}}</p>
